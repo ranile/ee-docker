@@ -15,7 +15,9 @@ services:
     secrets:
       - wireguard_private_key
     ports:
-      - "8080:8080"
+      - "8080:8080" # qbittorrent
+      - "9696:9696" # prowlarr
+      - "8989:8989" # sonarr
     volumes:
       - "./gluetun.config.toml:/gluetun/auth/config.toml:ro"
 
@@ -42,6 +44,31 @@ services:
       - "./custom-cont-init.d:/custom-cont-init.d:ro"
       - ./qbit/config:/config
       - ./qbit/downloads:/downloads
+    restart: unless-stopped
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    network_mode: "service:gluetun"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${TZ}
+    volumes:
+      - ./prowlarr/data:/config
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    network_mode: "service:gluetun"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${TZ}
+    volumes:
+      - ./sonarr/data:/config
+      - ./qbit/downloads:/downloads #optional
     restart: unless-stopped
 
 
