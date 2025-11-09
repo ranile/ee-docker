@@ -50,6 +50,24 @@ services:
       retries: 5
       start_period: 15s
 
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    network_mode: "service:gluetun"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${TZ}
+    volumes:
+      - ./config/prowlarr:/config
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9696/ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr
@@ -58,7 +76,6 @@ services:
       PUID: 1000
       PGID: 1000
       TZ: ${TZ}
-      Sonarr__Auth__ApiKey: sonarr-api-key-here
     volumes:
       - ./config/sonarr:/config
       - ./data:/data
