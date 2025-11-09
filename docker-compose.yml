@@ -84,6 +84,8 @@ services:
       qbittorrent:
         condition: service_healthy
 
+  # jellyfin: running directly on the host. it needs GPU that I don't want to give
+
 secrets:
   wireguard_private_key:
     file: wireguard_private_key
