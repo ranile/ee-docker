@@ -1,0 +1,7 @@
+.gitignore
+wg-TW-23.conf
+
+# qBittorrent generated config files
+qbit
+
+wireguard_private_key
