@@ -1,8 +1,7 @@
 .gitignore
 wg-TW-23.conf
 
-qbit
-sonarr
-prowlarr
+data
+config
 
 wireguard_private_key
